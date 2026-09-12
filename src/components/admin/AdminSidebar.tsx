@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChartNoAxesCombined, ClipboardList, Utensils, Clock3, Settings, ExternalLink, LogOut, Menu, X } from "lucide-react";
+import { AdminGuide } from "./AdminGuide";
 
 /**
  * Menu di navigazione dell'area ristorante.
@@ -92,13 +93,15 @@ export function AdminSidebar({
           {mobileOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
           <span className="sr-only">{mobileOpen ? "Chiudi" : "Apri"} il menu di navigazione</span>
         </button>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate font-display text-lg font-semibold">
             {restaurantName}
           </p>
           <p className="text-xs text-muted">Area ristorante</p>
         </div>
       </div>
+
+      <div className="fixed right-4 top-3 z-40 lg:right-6 lg:top-5 no-print"><AdminGuide /></div>
 
       {mobileOpen && (
         <div id="menu-admin" className="border-b border-line bg-surface p-4 lg:hidden no-print">

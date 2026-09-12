@@ -69,7 +69,7 @@ export default async function AdminDashboardPage() {
       </header>
 
       {/* Numeri principali */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div data-guide="riepilogo" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => (
           <div
             key={card.label}
@@ -138,7 +138,7 @@ export default async function AdminDashboardPage() {
       {/* Scorciatoie */}
       <section className="mt-8">
         <h2 className="mb-3 text-2xl">Cosa vuoi fare?</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-guide="scorciatoie" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               href: "/admin/menu",

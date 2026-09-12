@@ -12,7 +12,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8">
-      <header className="mb-6">
+      <header data-guide="impostazioni" className="mb-6">
         <h1 className="text-3xl">Impostazioni ristorante</h1>
         <p className="mt-1 text-muted">
           Dati, aspetto e messaggi del tuo sito. Le modifiche sono immediate.

@@ -128,7 +128,7 @@ export function HoursEditor({
       )}
 
       {/* ── Giorni e fasce orarie ───────────────────────────────── */}
-      <section className="rounded-2xl border border-line bg-surface p-5">
+      <section data-guide="apertura" className="rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Giorni e orari di apertura</h2>
         <p className="mt-1 text-sm text-muted">
           Puoi indicare due fasce nello stesso giorno, per esempio pranzo e cena.
@@ -234,7 +234,7 @@ export function HoursEditor({
       </section>
 
       {/* ── Regole degli orari di ritiro ────────────────────────── */}
-      <section className="mt-5 rounded-2xl border border-line bg-surface p-5">
+      <section data-guide="ritiri" className="mt-5 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-display text-xl">Orari di ritiro</h2>
         <p className="mt-1 text-sm text-muted">
           Da qui decidi quali orari vede il cliente quando ordina.
