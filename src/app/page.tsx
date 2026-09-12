@@ -1,4 +1,5 @@
 import Link from "next/link";
+import React from "react";
 import type { Metadata } from "next";
 import { DEFAULT_RESTAURANT_SLUG } from "@/lib/restaurant";
 
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
  * ═══════════════════════════════════════════════════════════════════
  */
 
-// ── CONTATTO: sostituisci con i tuoi dati ──────────────────────────
-const CONTACT_EMAIL = "ciao@iltuodominio.it";
-const CONTACT_PHONE = "+39 000 0000000";
+// ── CONTATTO commerciale ───────────────────────────────────────────
+const CONTACT_EMAIL = "christian.sanmauro14@gmail.com";
+const CONTACT_PHONE = "+39 392 311 2440";
 const BRAND_NAME = "Asporto";
 
 const FEATURES = [
@@ -257,13 +258,19 @@ export default function LandingPage() {
             {BRAND_NAME} — sistema di ordini da asporto per ristoranti. Versione
             BETA.
           </p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href={demo} className="hover:text-white">
               Demo cliente
             </Link>
             <Link href="/admin" className="hover:text-white">
               Area ristorante
             </Link>
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Richiesta%20demo`} className="hover:text-white">
+              {CONTACT_EMAIL}
+            </a>
+            <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`} className="hover:text-white">
+              {CONTACT_PHONE}
+            </a>
           </div>
         </div>
       </footer>
