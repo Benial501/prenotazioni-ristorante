@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustrazione di un panino">
+  <defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF4E8"/><stop offset="1" stop-color="#F6DEC4"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg4)"/>
+  <path d="M92 132c0-38 48-62 108-62s108 24 108 62z" fill="#E8B172"/>
+  <g fill="#FBEEDC" opacity=".8">
+    <circle cx="166" cy="106" r="4"/><circle cx="200" cy="94" r="4"/><circle cx="236" cy="108" r="4"/>
+  </g>
+  <rect x="92" y="132" width="216" height="16" rx="8" fill="#7FA85C"/>
+  <path d="M96 152h208l-10 20H106z" fill="#D3596B"/>
+  <rect x="92" y="172" width="216" height="18" rx="6" fill="#F2C94C"/>
+  <path d="M92 190h216c0 26-48 44-108 44S92 216 92 190z" fill="#DFA061"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustrazione di un'insalata">
+  <defs><linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F3FAEE"/><stop offset="1" stop-color="#DDEED4"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg6)"/>
+  <path d="M96 156h208c0 50-46 84-104 84S96 206 96 156z" fill="#FFFFFF"/>
+  <path d="M108 158h184c0 40-38 68-92 68s-92-28-92-68z" fill="#EFF4EA"/>
+  <g fill="#5C9B4C">
+    <path d="M132 152c6-26 28-42 52-38-2 24-24 42-52 38z"/>
+    <path d="M186 140c-4-26 12-48 36-52 6 24-10 46-36 52z"/>
+    <path d="M236 154c10-22 34-32 56-24-8 22-32 34-56 24z"/>
+  </g>
+  <g fill="#C8452F"><circle cx="168" cy="180" r="14"/><circle cx="238" cy="184" r="12"/></g>
+  <g fill="#F7F2E4"><circle cx="204" cy="188" r="13"/><circle cx="196" cy="164" r="9"/></g>
+  <g fill="#2C2C2C" opacity=".7"><circle cx="222" cy="164" r="6"/><circle cx="150" cy="166" r="5"/></g>
+</svg>

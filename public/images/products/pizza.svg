@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustrazione di una pizza">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3E2"/><stop offset="1" stop-color="#FBE0C3"/>
+    </linearGradient>
+    <radialGradient id="dough" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#F6D9A8"/><stop offset="1" stop-color="#E6B978"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="112" fill="url(#dough)"/>
+  <circle cx="200" cy="150" r="94" fill="#C8452F"/>
+  <circle cx="200" cy="150" r="94" fill="none" stroke="#A83322" stroke-width="2" opacity=".5"/>
+  <g fill="#FDF6EC">
+    <ellipse cx="168" cy="118" rx="22" ry="18"/><ellipse cx="236" cy="136" rx="19" ry="16"/>
+    <ellipse cx="186" cy="188" rx="21" ry="17"/><ellipse cx="243" cy="192" rx="15" ry="13"/>
+    <ellipse cx="146" cy="168" rx="14" ry="12"/>
+  </g>
+  <g fill="#2F6B45">
+    <path d="M204 108c9-11 24-12 30-6-4 9-17 15-30 6z"/>
+    <path d="M150 210c10-10 24-10 30-4-5 9-18 14-30 4z"/>
+    <path d="M262 162c9-9 21-9 27-3-5 8-17 12-27 3z"/>
+  </g>
+  <g fill="#8C1F1F" opacity=".85">
+    <circle cx="220" cy="112" r="7"/><circle cx="160" cy="150" r="6"/><circle cx="228" cy="216" r="6"/>
+  </g>
+</svg>

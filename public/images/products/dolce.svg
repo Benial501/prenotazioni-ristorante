@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustrazione di un dolce">
+  <defs><linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FDF1EC"/><stop offset="1" stop-color="#F0DCD3"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg7)"/>
+  <path d="M120 226V116l160-32v110z" fill="#F6E3C8"/>
+  <path d="M120 116l160-32v26l-160 32z" fill="#6B4226"/>
+  <path d="M120 174l160-32v24l-160 32z" fill="#6B4226" opacity=".85"/>
+  <path d="M120 226h160v18a10 10 0 0 1-10 10H130a10 10 0 0 1-10-10z" fill="#FFFFFF"/>
+  <path d="M120 116l160-32-16-14-160 32z" fill="#8C5A34"/>
+  <g fill="#C8452F"><circle cx="252" cy="70" r="12"/></g>
+  <path d="M252 58c4-8 12-10 16-6-2 7-9 10-16 6z" fill="#2F6B45"/>
+</svg>

@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   STILI GLOBALI
+
+   I colori del ristorante arrivano a runtime come variabili CSS
+   (--brand, --accent, ...) impostate da src/lib/theme.ts.
+   Qui sotto le registriamo come colori Tailwind, così in tutta
+   l'applicazione puoi scrivere semplicemente `bg-brand`, `text-brand`,
+   `border-brand` e simili.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* Colori del ristorante (cambiano in base alla configurazione) */
+  --color-brand: var(--brand, #c8452f);
+  --color-brand-dark: var(--brand-dark, #a3371f);
+  --color-brand-soft: var(--brand-soft, rgba(200, 69, 47, 0.1));
+  --color-brand-softer: var(--brand-softer, rgba(200, 69, 47, 0.05));
+  --color-brand-contrast: var(--brand-contrast, #ffffff);
+  --color-accent: var(--accent, #1f4b3f);
+  --color-accent-dark: var(--accent-dark, #163830);
+  --color-accent-soft: var(--accent-soft, rgba(31, 75, 63, 0.1));
+  --color-accent-contrast: var(--accent-contrast, #ffffff);
+
+  /* Palette neutra del prodotto (uguale per tutti i ristoranti) */
+  --color-ink: #1c1917;
+  --color-muted: #6f6862;
+  --color-faint: #9a938c;
+  --color-line: #e7e0d6;
+  --color-surface: #ffffff;
+  --color-canvas: #faf7f2;
+  --color-canvas-deep: #f2ece3;
+
+  /* Colori di stato (ordini) */
+  --color-state-new: #1d4ed8;
+  --color-state-prep: #b45309;
+  --color-state-ready: #15803d;
+  --color-state-done: #57534e;
+  --color-state-cancel: #b91c1c;
+
+  /* Tipografia */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  /* Raggi e ombre */
+  --radius-card: 16px;
+  --shadow-soft: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.06);
+  --shadow-lift: 0 2px 4px rgba(28, 25, 23, 0.06), 0 16px 40px rgba(28, 25, 23, 0.12);
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ── Accessibilità: focus sempre visibile ──────────────────────── */
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Rispetta chi ha chiesto meno animazioni nel sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Utility riutilizzabili ────────────────────────────────────── */
+
+.app-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    padding-inline: 24px;
+  }
+}
+
+/* Barra di scorrimento orizzontale delle categorie: niente scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Esperienza cliente in stile app: movimento concentrato sull'ingresso e sulle azioni. */
+@keyframes app-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-image-in {
+  from { opacity: 0; transform: scale(0.94) rotate(1.5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.app-hero-copy { animation: app-rise 560ms cubic-bezier(.2,.8,.2,1) both; }
+.app-hero-image { animation: app-image-in 700ms 100ms cubic-bezier(.2,.8,.2,1) both; }
+.menu-enter { animation: app-rise 420ms cubic-bezier(.2,.8,.2,1) both; }
+
+.hero-order-button {
+  box-shadow: 0 12px 28px var(--brand-soft);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.hero-order-button:hover { transform: translateY(-2px); background: var(--brand-dark); }
+.hero-order-button:active { transform: scale(.97); }
+
+.category-bubble-icon {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  font-size: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.category-bubble:hover .category-bubble-icon { transform: translateY(-2px); }
+.category-bubble.is-active .category-bubble-icon {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateY(-2px);
+}
+
+.product-card {
+  border-radius: 1.35rem;
+  box-shadow: 0 8px 30px rgba(28, 25, 23, .08);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+
+.menu-search {
+  display: flex;
+  height: 3.25rem;
+  align-items: center;
+  gap: .7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  padding: 0 1rem;
+  color: var(--color-muted);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.menu-search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+.menu-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+}
+.menu-search input::placeholder { color: var(--color-faint); }
+
+.app-bottom-nav {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: max(.65rem, env(safe-area-inset-bottom));
+  display: flex;
+  width: calc(100% - 1.5rem);
+  max-width: 25rem;
+  transform: translateX(-50%);
+  justify-content: space-around;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 1.4rem;
+  background: rgba(28, 25, 23, .94);
+  padding: .55rem .35rem;
+  color: rgba(255,255,255,.56);
+  box-shadow: 0 14px 42px rgba(28,25,23,.25);
+  backdrop-filter: blur(18px);
+}
+.app-bottom-nav > a {
+  display: flex;
+  min-width: 4.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  border-radius: 1rem;
+  padding: .32rem .4rem;
+  font-size: .68rem;
+  font-weight: 650;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.app-bottom-nav > a:hover,
+.app-bottom-nav > a.is-active { color: #fff; }
+.app-bottom-nav > a:active { transform: scale(.92); }
+
+@media (min-width: 768px) {
+  .app-bottom-nav { display: none; }
+}
+
+/* Testo visibile solo agli screen reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAMPA DELLA COMANDA
+
+   Pensata per una stampante termica da 80 mm (la larghezza standard
+   delle stampanti da cucina/cassa). Tutto ciò che non è la comanda
+   viene nascosto: intestazioni, pulsanti, navigazione.
+
+   Per stampanti da 58 mm cambia `--comanda-width` a 48mm.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --comanda-width: 72mm; /* area stampabile di una stampante da 80 mm */
+}
+
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 3mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto;
+  }
+
+  /* Nasconde tutto tranne la comanda */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  /* Niente ombre, sfondi o cornici sulla carta */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    background-image: none !important;
+    text-shadow: none !important;
+  }
+
+  /* I contenitori della pagina non devono occupare spazio inutile */
+  .print-page {
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    display: block !important;
+  }
+
+  .comanda {
+    width: var(--comanda-width);
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-family: var(--font-mono);
+  }
+
+  .comanda * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+
+  /* Evita di spezzare una riga di prodotto fra due pagine */
+  .comanda-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
