@@ -47,7 +47,18 @@ export async function getCurrentUser() {
   if (!token) return null;
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashSessionToken(token) },
-    include: { user: { include: { restaurant: true } } },
+    include: {
+      user: {
+        include: {
+          restaurant: {
+            include: {
+              openingHours: { orderBy: [{ weekday: "asc" as const }, { opensAt: "asc" as const }] },
+              closures: true,
+            },
+          },
+        },
+      },
+    },
   });
   if (!session || session.expiresAt <= new Date()) {
     if (session) await prisma.session.delete({ where: { id: session.id } });

@@ -1,5 +1,4 @@
 import { requireRestaurantUser } from "./auth";
-import { getRestaurantRecord } from "./restaurant";
 import { AuthError } from "./auth";
 import { redirect } from "next/navigation";
 
@@ -21,11 +20,10 @@ export async function requireAdminRestaurant() {
   if (!user.restaurantId || !user.restaurant) {
     throw new AdminAccessError("Account ristoratore non associato a un locale.");
   }
-  const restaurant = await getRestaurantRecord(user.restaurant.slug);
-  if (!restaurant || restaurant.id !== user.restaurantId) {
+  if (user.restaurant.id !== user.restaurantId) {
     throw new AdminAccessError("Ristorante associato non disponibile.");
   }
-  return restaurant;
+  return user.restaurant;
 }
 
 export async function requireAdminPageRestaurant() {
