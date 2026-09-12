@@ -2,6 +2,7 @@ import Link from "next/link";
 import React from "react";
 import type { Metadata } from "next";
 import { DEFAULT_RESTAURANT_SLUG } from "@/lib/restaurant";
+import { Check } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Il tuo ristorante. Il tuo ordine online.",
@@ -204,7 +205,7 @@ export default function LandingPage() {
             ].map((item) => (
               <li key={item} className="flex gap-3 text-lg">
                 <span aria-hidden="true" className="text-[#E4572E]">
-                  ✓
+                  <Check size={20} aria-hidden="true" />
                 </span>
                 <span className="text-white/80">{item}</span>
               </li>

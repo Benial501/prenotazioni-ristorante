@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getMenu, getRestaurant } from "@/lib/restaurant";
 import { getAvailablePickupDays } from "@/lib/orders";
 import { WEEKDAY_NAMES } from "@/lib/datetime";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { Check } from "lucide-react";
 
 /**
  * HOME DEL RISTORANTE
@@ -79,9 +81,7 @@ export default async function RestaurantHomePage({
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-              <li>✓ Ritiro all'orario che scegli tu</li>
-              <li>✓ Personalizzi ogni piatto</li>
-              <li>✓ Paghi al ritiro</li>
+              {["Ritiro all'orario che scegli tu", "Personalizzi ogni piatto", "Paghi al ritiro"].map((benefit) => <li key={benefit} className="inline-flex items-center gap-1.5"><Check size={16} className="text-accent" aria-hidden="true" />{benefit}</li>)}
             </ul>
           </div>
 
@@ -120,8 +120,8 @@ export default async function RestaurantHomePage({
               href={`/r/${restaurant.slug}/menu#${category.slug}`}
               className="group flex flex-col rounded-2xl border border-line bg-surface p-4 transition-shadow hover:shadow-[var(--shadow-soft)]"
             >
-              <span aria-hidden="true" className="text-3xl">
-                {category.emoji || "🍽️"}
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <CategoryIcon value={category.emoji} name={category.name} size={27} />
               </span>
               <span className="mt-3 font-display text-lg font-semibold group-hover:text-brand">
                 {category.name}

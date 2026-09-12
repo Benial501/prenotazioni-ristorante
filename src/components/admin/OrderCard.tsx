@@ -9,6 +9,7 @@ import {
   nextAction,
 } from "@/lib/order-status";
 import type { OrderStatus, OrderView } from "@/types";
+import { Printer, NotebookPen } from "lucide-react";
 
 /**
  * Scheda di un singolo ordine nell'area ristorante.
@@ -100,7 +101,7 @@ export function OrderCard({
               />
               {item.notes && (
                 <p className="mt-1 rounded-lg bg-[#fff7ed] px-2.5 py-1 text-sm font-medium text-[#b45309]">
-                  ✎ {item.notes}
+                  <NotebookPen size={15} className="mr-1 inline-block" aria-hidden="true" />{item.notes}
                 </p>
               )}
             </div>
@@ -147,9 +148,9 @@ export function OrderCard({
         <button
           type="button"
           onClick={onPrint}
-          className="h-11 rounded-xl border border-line bg-surface px-4 font-semibold transition-colors hover:bg-canvas-deep"
+          className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 font-semibold transition-colors hover:bg-canvas-deep"
         >
-          🖨 Stampa comanda
+          <Printer size={18} aria-hidden="true" /> Stampa comanda
           {order.printedAt && (
             <span className="ml-1.5 text-xs font-normal text-faint">
               (già stampata)

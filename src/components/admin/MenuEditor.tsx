@@ -6,6 +6,8 @@ import { useState } from "react";
 import { formatPrice } from "@/lib/money";
 import { Button } from "@/components/ui/Button";
 import type { MenuCategory } from "@/types";
+import { CategoryIcon, CATEGORY_ICON_OPTIONS, categoryIconType } from "@/components/ui/CategoryIcon";
+import { ArrowUp, ArrowDown } from "lucide-react";
 
 /**
  * ═══════════════════════════════════════════════════════════════════
@@ -27,7 +29,7 @@ export function MenuEditor({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [newCategoryName, setNewCategoryName] = useState("");
-  const [newCategoryEmoji, setNewCategoryEmoji] = useState("");
+  const [newCategoryEmoji, setNewCategoryEmoji] = useState("utensils");
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
 
   async function call(url: string, init: RequestInit) {
@@ -67,7 +69,7 @@ export function MenuEditor({
     });
     if (ok) {
       setNewCategoryName("");
-      setNewCategoryEmoji("");
+      setNewCategoryEmoji("utensils");
     }
   }
 
@@ -87,17 +89,16 @@ export function MenuEditor({
         onSubmit={addCategory}
         className="mb-6 flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4"
       >
-        <div className="w-20">
+        <div className="w-40">
           <label htmlFor="nuova-emoji" className="mb-1 block text-sm font-semibold">
             Icona
           </label>
-          <input
+          <select
             id="nuova-emoji"
             value={newCategoryEmoji}
             onChange={(e) => setNewCategoryEmoji(e.target.value)}
-            placeholder="🍕"
-            className="h-11 w-full rounded-xl border border-line px-3 text-center text-lg"
-          />
+            className="h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm"
+          >{CATEGORY_ICON_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
         </div>
         <div className="min-w-[200px] flex-1">
           <label htmlFor="nuova-categoria" className="mb-1 block text-sm font-semibold">
@@ -139,8 +140,8 @@ export function MenuEditor({
                 />
               ) : (
                 <>
-                  <span aria-hidden="true" className="text-xl">
-                    {category.emoji || "🍽️"}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <CategoryIcon value={category.emoji} name={category.name} size={22} />
                   </span>
                   <h2 className="font-display text-xl font-semibold">
                     {category.name}
@@ -166,7 +167,7 @@ export function MenuEditor({
                         })
                       }
                     >
-                      ↑
+                      <ArrowUp size={18} aria-hidden="true" />
                     </IconButton>
                     <IconButton
                       label="Sposta giù"
@@ -178,7 +179,7 @@ export function MenuEditor({
                         })
                       }
                     >
-                      ↓
+                      <ArrowDown size={18} aria-hidden="true" />
                     </IconButton>
                     <button
                       type="button"
@@ -366,17 +367,17 @@ function CategoryNameForm({
   onCancel: () => void;
 }) {
   const [name, setName] = useState(category.name);
-  const [emoji, setEmoji] = useState(category.emoji);
+  const [emoji, setEmoji] = useState(categoryIconType(category.emoji, category.name));
   const [description, setDescription] = useState(category.description);
 
   return (
     <div className="flex w-full flex-wrap items-end gap-2">
-      <input
+      <select
         value={emoji}
-        onChange={(e) => setEmoji(e.target.value)}
+        onChange={(e) => setEmoji(e.target.value as typeof emoji)}
         aria-label="Icona della categoria"
-        className="h-10 w-16 rounded-xl border border-line px-2 text-center text-lg"
-      />
+        className="h-10 w-36 rounded-xl border border-line bg-surface px-2 text-sm"
+      >{CATEGORY_ICON_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
       <input
         value={name}
         onChange={(e) => setName(e.target.value)}

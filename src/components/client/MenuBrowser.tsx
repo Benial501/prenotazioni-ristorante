@@ -1,4 +1,6 @@
 "use client";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
+import { Search } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 import { CategoryNav } from "./CategoryNav";
@@ -106,10 +108,7 @@ export function MenuBrowser({
       <div className="app-container pt-3">
         <label className="menu-search">
           <span aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-              <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
+            <Search size={20} strokeWidth={1.8} aria-hidden="true" />
           </span>
           <span className="sr-only">Cerca nel menu</span>
           <input
@@ -143,11 +142,7 @@ export function MenuBrowser({
                 id={`titolo-${category.slug}`}
                 className="font-display text-2xl sm:text-3xl"
               >
-                {category.emoji && (
-                  <span aria-hidden="true" className="mr-2">
-                    {category.emoji}
-                  </span>
-                )}
+                <CategoryIcon value={category.emoji} name={category.name} size={26} className="mr-2 inline-block align-[-4px] text-brand" />
                 {category.name}
               </h2>
               {category.description && (

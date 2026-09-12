@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Printer } from "lucide-react";
 
 /**
  * Apre da sola la finestra di stampa quando la pagina viene aperta con
@@ -23,9 +24,9 @@ export function PrintButton() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="h-12 rounded-xl bg-brand px-6 font-semibold text-brand-contrast transition-colors hover:bg-brand-dark"
+      className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-6 font-semibold text-brand-contrast transition-colors hover:bg-brand-dark"
     >
-      🖨 Stampa comanda
+      <Printer size={18} aria-hidden="true" /> Stampa comanda
     </button>
   );
 }

@@ -3,6 +3,7 @@ import { formatPrice } from "@/lib/money";
 import { friendlyDayLabel, formatDateLong } from "@/lib/datetime";
 import { OptionList } from "@/components/ui/OptionList";
 import type { OrderView, RestaurantView } from "@/types";
+import { Check } from "lucide-react";
 
 /**
  * CONFERMA DELL'ORDINE
@@ -33,7 +34,7 @@ export function OrderConfirmation({
           aria-hidden="true"
           className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent-soft text-3xl text-accent"
         >
-          ✓
+          <Check size={32} strokeWidth={2} />
         </span>
         <h1 className="mt-4 text-3xl">Ordine confermato</h1>
         <p className="mt-2 text-muted">

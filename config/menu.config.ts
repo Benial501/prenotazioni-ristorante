@@ -89,7 +89,7 @@ export const menuConfig: MenuConfig = [
   // ══════════════════════════════════════════════════ PIZZE ══════
   {
     name: "Pizze",
-    emoji: "🍕",
+    emoji: "pizza",
     description: "Impasto a lunga lievitazione, cotte nel forno a legna.",
     defaultImage: "/images/products/pizza.svg",
     products: [
@@ -199,7 +199,7 @@ export const menuConfig: MenuConfig = [
   // ══════════════════════════════════════════ PIZZE SPECIALI ══════
   {
     name: "Pizze Speciali",
-    emoji: "⭐",
+    emoji: "special",
     description: "Le nostre firme, con ingredienti selezionati.",
     defaultImage: "/images/products/pizza-speciale.svg",
     products: [
@@ -276,7 +276,7 @@ export const menuConfig: MenuConfig = [
   // ═════════════════════════════════════════════════ FRITTI ══════
   {
     name: "Fritti",
-    emoji: "🍟",
+    emoji: "fries",
     description: "Fritti napoletani preparati al momento.",
     defaultImage: "/images/products/fritti.svg",
     products: [
@@ -330,7 +330,7 @@ export const menuConfig: MenuConfig = [
   // ═════════════════════════════════════════════════ PANINI ══════
   {
     name: "Panini",
-    emoji: "🥪",
+    emoji: "sandwich",
     description: "Pane fatto in casa, farciture generose.",
     defaultImage: "/images/products/panino.svg",
     products: [
@@ -380,7 +380,7 @@ export const menuConfig: MenuConfig = [
   // ══════════════════════════════════════════════════ PASTA ══════
   {
     name: "Pasta",
-    emoji: "🍝",
+    emoji: "pasta",
     description: "Primi piatti della tradizione, in vaschetta da asporto.",
     defaultImage: "/images/products/pasta.svg",
     products: [
@@ -427,7 +427,7 @@ export const menuConfig: MenuConfig = [
   // ═══════════════════════════════════════════════ INSALATE ══════
   {
     name: "Insalate",
-    emoji: "🥗",
+    emoji: "salad",
     description: "Fresche, preparate al momento dell'ordine.",
     defaultImage: "/images/products/insalata.svg",
     products: [
@@ -462,7 +462,7 @@ export const menuConfig: MenuConfig = [
   // ═════════════════════════════════════════════════ DOLCI ══════
   {
     name: "Dolci",
-    emoji: "🍰",
+    emoji: "dessert",
     description: "Preparati ogni giorno dalla nostra pasticceria.",
     defaultImage: "/images/products/dolce.svg",
     products: [
@@ -509,7 +509,7 @@ export const menuConfig: MenuConfig = [
   // ══════════════════════════════════════════════ BEVANDE ══════
   {
     name: "Bevande",
-    emoji: "🥤",
+    emoji: "drinks",
     description: "Bibite, birre artigianali e acqua.",
     defaultImage: "/images/products/bevanda.svg",
     products: [

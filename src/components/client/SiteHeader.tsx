@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/lib/cart-context";
 import type { ClientAccountView, RestaurantView } from "@/types";
+import { Utensils, Phone, ShoppingCart } from "lucide-react";
 
 /**
  * Intestazione del sito cliente.
@@ -35,7 +36,7 @@ export function SiteHeader({ restaurant, account }: { restaurant: RestaurantView
               aria-hidden="true"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xl"
             >
-              {restaurant.logoEmoji}
+              <Utensils size={21} strokeWidth={1.8} className="text-brand" />
             </span>
           )}
           <span className="truncate font-display text-lg font-semibold sm:text-xl">
@@ -65,7 +66,7 @@ export function SiteHeader({ restaurant, account }: { restaurant: RestaurantView
               className="hidden h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-canvas-deep sm:flex"
               aria-label={`Chiama ${restaurant.name} al numero ${restaurant.phone}`}
             >
-              <PhoneIcon />
+              <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
             </a>
           )}
 
@@ -78,40 +79,11 @@ export function SiteHeader({ restaurant, account }: { restaurant: RestaurantView
                 : "Carrello, vuoto"
             }
           >
-            <CartIcon />
+            <ShoppingCart size={20} strokeWidth={1.8} aria-hidden="true" />
             <span className="text-sm tabular-nums">{itemCount}</span>
           </Link>
         </div>
       </div>
     </header>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M6.6 3h2.2l1.6 4-2 1.2a12 12 0 0 0 5.4 5.4l1.2-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18 13.4 13.4 0 0 1 6 7.6 2.6 2.6 0 0 1 6.6 3Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CartIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.1a2 2 0 0 0 2-1.5L20 8H6"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="10" cy="19.5" r="1.4" fill="currentColor" />
-      <circle cx="17" cy="19.5" r="1.4" fill="currentColor" />
-    </svg>
   );
 }

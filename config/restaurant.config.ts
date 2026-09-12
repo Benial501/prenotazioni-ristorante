@@ -28,7 +28,7 @@ export const restaurantConfig: RestaurantConfig = {
   //     ad esempio "/images/logo.svg".
   //     Se lasci `null` viene usata l'emoji qui sotto.
   logoUrl: "/images/logo.svg",
-  logoEmoji: "🍕",
+  logoEmoji: "utensils",
 
   // ── MODIFICA QUI I CONTATTI ────────────────────────────────────
   phone: "+39 02 1234567",

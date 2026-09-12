@@ -219,19 +219,8 @@ export function SettingsEditor({ restaurant }: { restaurant: RestaurantView }) {
             />
             <p className="mt-1 text-xs text-muted">
               Metti il file in <code>public/images/</code>. Lascia vuoto per usare
-              l&apos;emoji.
+              l&apos;icona predefinita.
             </p>
-          </div>
-          <div>
-            <label htmlFor="s-emoji" className={label}>
-              Emoji di riserva
-            </label>
-            <input
-              id="s-emoji"
-              value={form.logoEmoji}
-              onChange={(e) => set("logoEmoji")(e.target.value)}
-              className={input}
-            />
           </div>
 
           {(

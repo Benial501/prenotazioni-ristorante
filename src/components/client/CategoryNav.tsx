@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { MenuCategory } from "@/types";
+import { CategoryIcon } from "@/components/ui/CategoryIcon";
 
 /**
  * Barra orizzontale delle categorie, sempre visibile sotto
@@ -55,9 +56,7 @@ export function CategoryNav({
                     : "text-muted",
                 ].join(" ")}
               >
-                {category.emoji && (
-                  <span aria-hidden="true" className="category-bubble-icon">{category.emoji}</span>
-                )}
+                <span className="category-bubble-icon"><CategoryIcon value={category.emoji} name={category.name} size={24} /></span>
                 {category.name}
               </button>
             );

@@ -11,6 +11,7 @@ import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { OptionList } from "@/components/ui/OptionList";
 import { ProductModal } from "./ProductModal";
 import type { CartLine, MenuProduct, RestaurantView } from "@/types";
+import { ShoppingBasket } from "lucide-react";
 
 /**
  * CARRELLO
@@ -50,8 +51,8 @@ export function CartView({
   if (lines.length === 0) {
     return (
       <div className="app-container flex flex-col items-center py-20 text-center">
-        <span aria-hidden="true" className="text-5xl">
-          🛒
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+          <ShoppingBasket size={32} strokeWidth={1.7} aria-hidden="true" />
         </span>
         <h1 className="mt-4 text-2xl">Il carrello è vuoto</h1>
         <p className="mt-2 max-w-sm text-muted">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChartNoAxesCombined, ClipboardList, Utensils, Clock3, Settings, ExternalLink, LogOut, Menu, X } from "lucide-react";
 
 /**
  * Menu di navigazione dell'area ristorante.
@@ -12,11 +13,11 @@ import { useRouter } from "next/navigation";
  */
 
 const LINKS = [
-  { href: "/admin", label: "Riepilogo", icon: "📊", exact: true },
-  { href: "/admin/ordini", label: "Ordini", icon: "🧾" },
-  { href: "/admin/menu", label: "Menu e prodotti", icon: "🍽️" },
-  { href: "/admin/orari", label: "Orari e ritiri", icon: "🕐" },
-  { href: "/admin/impostazioni", label: "Impostazioni ristorante", icon: "⚙️" },
+  { href: "/admin", label: "Riepilogo", icon: ChartNoAxesCombined, exact: true },
+  { href: "/admin/ordini", label: "Ordini", icon: ClipboardList },
+  { href: "/admin/menu", label: "Menu e prodotti", icon: Utensils },
+  { href: "/admin/orari", label: "Orari e ritiri", icon: Clock3 },
+  { href: "/admin/impostazioni", label: "Impostazioni ristorante", icon: Settings },
 ];
 
 export function AdminSidebar({
@@ -48,7 +49,7 @@ export function AdminSidebar({
               : "text-ink hover:bg-canvas-deep",
           ].join(" ")}
         >
-          <span aria-hidden="true">{link.icon}</span>
+          <link.icon size={20} strokeWidth={1.8} aria-hidden="true" />
           {link.label}
         </Link>
       ))}
@@ -58,7 +59,7 @@ export function AdminSidebar({
         target="_blank"
         className="mt-3 flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 text-[15px] font-medium text-muted hover:bg-canvas-deep"
       >
-        <span aria-hidden="true">↗</span>
+        <ExternalLink size={20} strokeWidth={1.8} aria-hidden="true" />
         Vedi il sito pubblico
       </Link>
 
@@ -71,7 +72,7 @@ export function AdminSidebar({
         }}
         className="mt-2 flex items-center gap-3 rounded-xl px-3.5 py-3 text-left text-[15px] font-medium text-muted hover:bg-canvas-deep"
       >
-        <span aria-hidden="true">↩</span>
+        <LogOut size={20} strokeWidth={1.8} aria-hidden="true" />
         Esci dall’account
       </button>
     </nav>
@@ -88,8 +89,8 @@ export function AdminSidebar({
           aria-controls="menu-admin"
           className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-xl"
         >
-          <span aria-hidden="true">{mobileOpen ? "×" : "☰"}</span>
-          <span className="sr-only">Apri il menu di navigazione</span>
+          {mobileOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
+          <span className="sr-only">{mobileOpen ? "Chiudi" : "Apri"} il menu di navigazione</span>
         </button>
         <div className="min-w-0">
           <p className="truncate font-display text-lg font-semibold">
