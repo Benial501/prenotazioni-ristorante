@@ -30,7 +30,7 @@ export default async function AdminLayout({
         restaurantName={restaurant.name}
         restaurantSlug={restaurant.slug}
       />
-      <main className="print-page min-w-0 flex-1">{children}</main>
+      <main className="print-page min-w-0 flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
     </div>
   );
 }

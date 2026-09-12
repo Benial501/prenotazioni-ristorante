@@ -393,7 +393,7 @@ export function SettingsEditor({ restaurant }: { restaurant: RestaurantView }) {
         </div>
       </section>
 
-      <div className="sticky bottom-0 mt-5 border-t border-line bg-canvas/95 py-4 backdrop-blur">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] mt-5 border-t border-line bg-canvas/95 py-4 backdrop-blur lg:bottom-0">
         <Button type="submit" size="lg" disabled={saving}>
           {saving ? "Salvataggio…" : "Salva impostazioni"}
         </Button>

@@ -14,11 +14,11 @@ import { AdminGuide } from "./AdminGuide";
  */
 
 const LINKS = [
-  { href: "/admin", label: "Riepilogo", icon: ChartNoAxesCombined, exact: true },
-  { href: "/admin/ordini", label: "Ordini", icon: ClipboardList },
-  { href: "/admin/menu", label: "Menu e prodotti", icon: Utensils },
-  { href: "/admin/orari", label: "Orari e ritiri", icon: Clock3 },
-  { href: "/admin/impostazioni", label: "Impostazioni ristorante", icon: Settings },
+  { href: "/admin", label: "Riepilogo", shortLabel: "Riepilogo", icon: ChartNoAxesCombined, exact: true },
+  { href: "/admin/ordini", label: "Ordini", shortLabel: "Ordini", icon: ClipboardList },
+  { href: "/admin/menu", label: "Menu e prodotti", shortLabel: "Menu", icon: Utensils },
+  { href: "/admin/orari", label: "Orari e ritiri", shortLabel: "Orari", icon: Clock3 },
+  { href: "/admin/impostazioni", label: "Impostazioni ristorante", shortLabel: "Impostazioni", icon: Settings },
 ];
 
 export function AdminSidebar({
@@ -33,7 +33,9 @@ export function AdminSidebar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname.startsWith(href);
+    href === "/admin/menu" && pathname.startsWith("/admin/prodotti/")
+      ? true
+      : exact ? pathname === href : pathname.startsWith(href);
 
   const nav = (
     <nav className="flex flex-col gap-1" aria-label="Sezioni dell'area ristorante">
@@ -108,6 +110,27 @@ export function AdminSidebar({
           {nav}
         </div>
       )}
+
+      <nav
+        aria-label="Navigazione rapida dell'area ristorante"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] lg:hidden no-print"
+      >
+        {LINKS.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-label={link.label}
+            aria-current={isActive(link.href, link.exact) ? "page" : undefined}
+            className={[
+              "flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-[10px] font-medium leading-tight transition-colors",
+              isActive(link.href, link.exact) ? "text-brand" : "text-muted hover:text-ink",
+            ].join(" ")}
+          >
+            <link.icon size={21} strokeWidth={isActive(link.href, link.exact) ? 2.4 : 1.8} aria-hidden="true" />
+            <span className="truncate max-w-full">{link.shortLabel}</span>
+          </Link>
+        ))}
+      </nav>
 
       {/* Colonna laterale su schermi grandi */}
       <aside className="hidden w-72 shrink-0 border-r border-line bg-surface lg:block no-print">

@@ -332,7 +332,7 @@ export function HoursEditor({
         </div>
       </section>
 
-      <div className="sticky bottom-0 mt-5 border-t border-line bg-canvas/95 py-4 backdrop-blur">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] mt-5 border-t border-line bg-canvas/95 py-4 backdrop-blur lg:bottom-0">
         <Button size="lg" onClick={save} disabled={saving}>
           {saving ? "Salvataggio…" : "Salva orari"}
         </Button>
