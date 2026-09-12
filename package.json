@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "build:vercel": "npm run prisma:check && prisma generate --schema prisma/schema.postgres.prisma && next build",
+    "prisma:check": "node scripts/check-prisma-schemas.mjs",
     "start": "next start",
     "lint": "next lint",
     "setup": "prisma generate && prisma db push && npm run db:seed",
