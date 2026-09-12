@@ -44,6 +44,10 @@ function normalizeGroup(group: OptionGroupConfig) {
 }
 
 async function main() {
+  const onlineDatabase = /^postgres(?:ql)?:\/\//.test(process.env.DATABASE_URL ?? "");
+  if (onlineDatabase && process.env.ONLINE_SEED !== "1") {
+    throw new Error("Per il database online usa soltanto npm run db:seed:online.");
+  }
   const cfg = restaurantConfig;
   console.log(`\n🍕  Popolamento del ristorante "${cfg.name}"...\n`);
 
@@ -80,6 +84,9 @@ async function main() {
   const existing = await prisma.restaurant.findUnique({
     where: { slug: cfg.slug },
   });
+  if (onlineDatabase && existing) {
+    throw new Error("Il ristorante online esiste già: il seed non può sovrascrivere menu o impostazioni.");
+  }
 
   const restaurant = existing
     ? await prisma.restaurant.update({ where: { slug: cfg.slug }, data })

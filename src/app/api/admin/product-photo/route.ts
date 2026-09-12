@@ -1,9 +1,7 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { adminAccessStatus, requireAdminRestaurant } from "@/lib/admin-auth";
 import { inspectProductPhoto, MAX_PRODUCT_PHOTO_BYTES, ProductPhotoError } from "@/lib/product-photo";
+import { saveProductPhoto } from "@/lib/product-photo-storage";
 
 export const runtime = "nodejs";
 
@@ -16,18 +14,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Scegli una fotografia da caricare." }, { status: 400 });
     }
     if (photo.size > MAX_PRODUCT_PHOTO_BYTES) {
-      return NextResponse.json({ error: "La fotografia supera il limite di 5 MB." }, { status: 400 });
+      return NextResponse.json({ error: "La fotografia supera il limite di 4 MB." }, { status: 400 });
     }
 
     const bytes = new Uint8Array(await photo.arrayBuffer());
     const info = inspectProductPhoto(bytes, photo.type);
-    const folder = path.join(process.cwd(), "public", "uploads", "products", restaurant.id);
-    const filename = `${randomUUID()}.${info.extension}`;
-    await mkdir(folder, { recursive: true });
-    await writeFile(path.join(folder, filename), bytes, { flag: "wx" });
-
     return NextResponse.json({
-      imageUrl: `/uploads/products/${restaurant.id}/${filename}`,
+      imageUrl: await saveProductPhoto(bytes, info.extension, restaurant.id),
     }, { status: 201 });
   } catch (error) {
     if (error instanceof ProductPhotoError) {

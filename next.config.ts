@@ -24,7 +24,9 @@ const nextConfig: NextConfig = {
 
     // Quando userai immagini ospitate altrove (CDN, Cloudinary...),
     // aggiungi qui i domini consentiti.
-    remotePatterns: [],
+    remotePatterns: [
+      { protocol: "https", hostname: "**.public.blob.vercel-storage.com" },
+    ],
   },
 };
 

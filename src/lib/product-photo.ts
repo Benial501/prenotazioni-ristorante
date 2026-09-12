@@ -1,4 +1,4 @@
-export const MAX_PRODUCT_PHOTO_BYTES = 5 * 1024 * 1024;
+export const MAX_PRODUCT_PHOTO_BYTES = 4 * 1024 * 1024;
 
 export type ProductPhotoCode = "EMPTY" | "TOO_LARGE" | "INVALID_TYPE";
 
@@ -38,7 +38,7 @@ export function inspectProductPhoto(bytes: Uint8Array, declaredType: string): Pr
     throw new ProductPhotoError("EMPTY", "Scegli una fotografia da caricare.");
   }
   if (bytes.length > MAX_PRODUCT_PHOTO_BYTES) {
-    throw new ProductPhotoError("TOO_LARGE", "La fotografia supera il limite di 5 MB.");
+    throw new ProductPhotoError("TOO_LARGE", "La fotografia supera il limite di 4 MB.");
   }
   const detected = detectPhoto(bytes);
   if (!detected || detected.mimeType !== declaredType.toLowerCase()) {

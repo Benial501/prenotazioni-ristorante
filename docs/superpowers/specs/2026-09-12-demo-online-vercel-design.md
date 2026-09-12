@@ -25,7 +25,7 @@ Una procedura esplicita applica lo schema al database Neon vuoto e carica Casa N
 
 ## Fotografie
 
-La stessa API controlla sessione ristoratore, tipo reale e limite di 5 MB. In locale salva nella cartella esclusa da Git. Su Vercel salva in Blob e registra l'URL nel prodotto. Il menu cliente visualizza sia icone statiche sia URL Blob; la configurazione immagini di Next.js consente solo gli host Blob necessari. Le fotografie di collaudo locali non vengono caricate online.
+La stessa API controlla sessione ristoratore, tipo reale e limite di 4 MB (sotto il limite di 4,5 MB delle funzioni Vercel). In locale salva nella cartella esclusa da Git. Su Vercel salva in Blob e registra l'URL nel prodotto. Il menu cliente visualizza sia icone statiche sia URL Blob; la configurazione immagini di Next.js consente solo gli host Blob necessari. Le fotografie di collaudo locali non vengono caricate online.
 
 ## Errori e sicurezza
 

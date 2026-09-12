@@ -4,7 +4,7 @@
   "private": true,
   "description": "BETA SaaS: sito ordini da asporto per ristoranti italiani",
   "scripts": {
-    "dev": "next dev",
+    "dev": "prisma generate && next dev",
     "build": "prisma generate && next build",
     "build:vercel": "npm run prisma:check && prisma generate --schema prisma/schema.postgres.prisma && next build",
     "prisma:check": "node scripts/check-prisma-schemas.mjs",
@@ -12,6 +12,7 @@
     "lint": "next lint",
     "setup": "prisma generate && prisma db push && npm run db:seed",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:online": "node scripts/seed-online.mjs",
     "db:reset": "rm -f prisma/dev.db && prisma db push && npm run db:seed",
     "db:studio": "prisma studio"
   },
@@ -20,6 +21,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
+    "@vercel/blob": "^2.8.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

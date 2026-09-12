@@ -40,7 +40,7 @@
 
 - [ ] **Step 1: Write the failing test.** Assert that `photoStorageMode({ VERCEL: undefined })` is `local`, and that `photoStorageMode({ VERCEL: "1", BLOB_READ_WRITE_TOKEN: undefined })` rejects missing Blob configuration.
 - [ ] **Step 2: Run test to verify it fails.** `npx tsx --test src/lib/product-photo-storage.test.ts` must fail because the storage selector is absent.
-- [ ] **Step 3: Implement the minimal code.** Add `@vercel/blob`, save with `put('products/<restaurantId>/<uuid>.<ext>', bytes, {access:'public'})` online and the existing filesystem code locally. Permit `*.public.blob.vercel-storage.com` in Next image configuration.
+- [ ] **Step 3: Implement the minimal code.** Add `@vercel/blob`, save with `put('products/<restaurantId>/<uuid>.<ext>', Buffer.from(bytes), {access:'public'})` online and the existing filesystem code locally. Permit `*.public.blob.vercel-storage.com` in Next image configuration. Limit each photo to 4 MB because Vercel functions accept at most 4.5 MB per request.
 - [ ] **Step 4: Run verification.** Unit tests, full `npx tsx --test src/lib/*.test.ts`, and `npm run build:vercel` with a non-sensitive PostgreSQL-shaped test URL used only for compilation.
 - [ ] **Step 5: Commit.** `git add src next.config.ts package.json package-lock.json && git commit -m "feat: persist product photos in Vercel Blob"`.
 

@@ -155,6 +155,34 @@ inserisce il ristorante dimostrativo con menu e due ordini di esempio.
 npm run dev
 ```
 
+### Demo online su Vercel
+
+La distribuzione usa **PostgreSQL su Neon** per ordini, account e menu e
+**Vercel Blob** per le fotografie. Il database SQLite del Mac resta separato.
+
+1. Crea un database Neon vuoto e un progetto Vercel collegato a questa repository.
+2. Collega al progetto uno store Vercel Blob **pubblico**. Vercel aggiunge
+   `BLOB_READ_WRITE_TOKEN` come variabile riservata.
+3. Imposta su Vercel `DATABASE_URL` con la stringa PostgreSQL di Neon e
+   `NEXT_PUBLIC_RESTAURANT_SLUG=casa-napoli`. La build usa `vercel.json` e
+   `npm run build:vercel`.
+4. **Una sola volta**, con `DATABASE_URL` verso Neon e una nuova
+   `DEMO_RESTAURANT_PASSWORD` di almeno 12 caratteri, applica lo schema e
+   inizializza i dati:
+
+   ```bash
+   npx prisma db push --schema prisma/schema.postgres.prisma
+   npm run db:seed:online
+   ```
+
+Il seed online rifiuta database SQLite, la password dimostrativa e un locale
+già presente. Non eseguire `db:reset` su Neon: cancella dati e ordini. Il token
+Blob e la stringa del database non devono essere inseriti in Git.
+
+Le foto caricate sul Mac restano solo nella sua cartella locale; le foto
+caricate online sono pubbliche nel menu e persistono in Blob. Il limite è
+4 MB per foto, perché le funzioni Vercel accettano richieste fino a 4,5 MB.
+
 | Indirizzo | Cosa trovi |
 |---|---|
 | http://localhost:3000 | Landing commerciale del prodotto (quella che mostri tu) |
@@ -552,10 +580,9 @@ esce e rientra. **Contro:** va scritto e mantenuto (è mezza giornata di lavoro)
 | **Tempo reale** | Connessione permanente al posto del controllo ogni 10 s | Cambia solo `loadOrders` in `OrderBoard.tsx`. |
 | **Consegna a domicilio** | Indirizzo, zone, costi di consegna | Il campo `deliveryEnabled` esiste già. |
 | **Statistiche** | Piatti più venduti, andamento incassi | I dati sono già nel database. |
-| **Caricamento immagini** | Upload delle foto dall'admin | Oggi si mettono i file in `public/images/` e si scrive il percorso. |
 | **Link conferma protetto** | Codice casuale nell'indirizzo dell'ordine | Oggi `/ordine/1042` è raggiungibile conoscendo il numero. |
 | **Coupon e fidelizzazione** | Sconti, punti, promozioni | Volutamente fuori dalla BETA. |
-| **Database di produzione** | Passaggio a PostgreSQL | Si cambia il `provider` in `prisma/schema.prisma` e `DATABASE_URL`. |
+| **Provisioning nuovi ristoranti** | Database dedicato e distribuzione dedicata per ciascun cliente reale | La demo online usa un solo database Neon. |
 
 ---
 
@@ -609,7 +636,7 @@ Il primo ordine che farai sarà sempre il **#1042** (si imposta con
 |---|---|
 | **Next.js 15 + React 19 + TypeScript** | Un unico progetto per sito, area riservata e API. Facile da pubblicare (Vercel, o un qualsiasi server Node). |
 | **Tailwind CSS v4** | Nessun file di configurazione; i colori del ristorante entrano come variabili CSS e cambiano tutto il sito. |
-| **Prisma + SQLite** | Zero installazioni: il database è un file. Il passaggio a PostgreSQL è una riga. |
+| **Prisma + SQLite / PostgreSQL** | SQLite è comodo sul Mac; Neon rende persistente la demo online. Gli schemi restano allineati con `npm run prisma:check`. |
 | **Importi in centesimi** | I numeri decimali sbagliano gli arrotondamenti: su uno scontrino non è accettabile. |
 | **Carattere di sistema** | Nessun font da scaricare: sito più veloce e nessuna dipendenza dalla rete. |
 | **Controllo ordini ogni 10 s** | Affidabile e senza infrastruttura. Il passaggio al tempo reale tocca una sola funzione. |

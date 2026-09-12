@@ -406,7 +406,7 @@ export function ProductEditor({
                   </div>
                 ) : (
                   <p className="mt-3 text-xs leading-relaxed text-muted">
-                    JPG, PNG o WebP, massimo 5 MB. Sul telefono puoi scegliere la fotocamera o la galleria.
+                    JPG, PNG o WebP, massimo 4 MB. Sul telefono puoi scegliere la fotocamera o la galleria.
                   </p>
                 )}
               </div>

@@ -20,8 +20,8 @@ test("rifiuta un file che dichiara di essere una foto ma non lo è", () => {
   );
 });
 
-test("rifiuta fotografie oltre il limite di cinque megabyte", () => {
-  const bytes = new Uint8Array(5 * 1024 * 1024 + 1);
+test("rifiuta fotografie oltre il limite di quattro megabyte", () => {
+  const bytes = new Uint8Array(4 * 1024 * 1024 + 1);
   bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   assert.throws(
     () => inspectProductPhoto(bytes, "image/png"),
