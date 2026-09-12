@@ -30,32 +30,26 @@ const FEATURES = [
   {
     title: "Ordini online",
     text: "I clienti ordinano dal telefono in meno di due minuti. Niente app da scaricare, niente registrazione obbligatoria.",
-    icon: "📱",
   },
   {
     title: "Ritiro programmato",
     text: "Il cliente sceglie giorno e orario. Tu decidi ogni quanto proporre gli orari e quanti ordini accettare per fascia.",
-    icon: "🕐",
   },
   {
     title: "Comande stampabili",
     text: "Ogni ordine diventa una comanda già formattata per la stampante termica da 80 mm della cucina.",
-    icon: "🖨️",
   },
   {
     title: "Menu personalizzabile",
     text: "Categorie, piatti, varianti, ingredienti da togliere ed extra a pagamento. Cambi prezzi e disponibilità in un istante.",
-    icon: "🍽️",
   },
   {
     title: "Nessuna commissione per ordine",
     text: "Il sito è tuo. Non paghi una percentuale su ogni pizza che vendi.",
-    icon: "💶",
   },
   {
     title: "I tuoi clienti restano tuoi",
     text: "Nome, telefono e storico degli ordini restano nel tuo gestionale, non in quello di una piattaforma.",
-    icon: "🤝",
   },
 ];
 
@@ -81,7 +75,7 @@ export default function LandingPage() {
     <div className="min-h-dvh bg-[#12100E] text-[#F5F1EA]">
       {/* ── Intestazione ─────────────────────────────────────────── */}
       <header className="border-b border-white/10">
-        <div className="app-container flex h-18 items-center justify-between py-4">
+        <div className="app-container flex h-18 items-center py-4">
           <span className="flex items-center gap-2.5 font-display text-xl font-semibold">
             <span
               aria-hidden="true"
@@ -91,20 +85,6 @@ export default function LandingPage() {
             </span>
             {BRAND_NAME}
           </span>
-          <nav className="flex items-center gap-2">
-            <Link
-              href={demo}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white"
-            >
-              Vedi la demo
-            </Link>
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=Richiesta%20demo`}
-              className="rounded-xl bg-[#E4572E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#c9451f]"
-            >
-              Richiedi una demo
-            </a>
-          </nav>
         </div>
       </header>
 
@@ -141,9 +121,17 @@ export default function LandingPage() {
           </div>
 
           <p className="mt-5 text-sm text-white/50">
-            La demo è un ristorante di fantasia. Puoi fare un ordine vero e
+            La demo è un ristorante di fantasia. Puoi fare un ordine di prova e
             vedere come arriva in cucina.
           </p>
+          <aside aria-label="Accesso ristoratore demo" className="mt-6 border-l-2 border-[#E4572E] pl-4 text-sm text-white/70">
+            <p className="font-semibold text-white">Accesso ristoratore (demo)</p>
+            <p className="mt-2 break-words">Email: <span className="text-white">ristoratore@casanapoli.demo</span></p>
+            <p className="mt-1">Password: <span className="text-white">PizzaDemo12!</span></p>
+            <Link href="/admin/ordini" className="mt-3 inline-block font-semibold text-white underline underline-offset-4 hover:text-[#E4572E]">
+              Apri l&apos;area ristoratore
+            </Link>
+          </aside>
         </div>
       </section>
 
@@ -181,10 +169,7 @@ export default function LandingPage() {
               key={feature.title}
               className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
             >
-              <span aria-hidden="true" className="text-3xl">
-                {feature.icon}
-              </span>
-              <h3 className="mt-4 font-display text-xl">{feature.title}</h3>
+              <h3 className="font-display text-xl">{feature.title}</h3>
               <p className="mt-2 leading-relaxed text-white/65">{feature.text}</p>
             </div>
           ))}
