@@ -21,3 +21,9 @@ tsconfig.tsbuildinfo
 
 # Foto caricate dai ristoratori: dati locali, non codice sorgente
 /public/uploads/
+
+# Rami di lavoro isolati
+/.worktrees/
+
+# Collegamento e variabili scaricate da Vercel
+/.vercel/
